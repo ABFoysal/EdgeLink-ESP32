@@ -78,7 +78,7 @@ def main():
         ax.set(title='EdgeLink-ESP32    /    '+state,xlabel='Sample sequence',ylabel='Light divider (mV)',ylim=(0,3400))
         ax.grid(alpha=.2)
         if demo:
-            fig.savefig('demo.png',dpi=160)
+            fig.savefig('Results/demo.png',dpi=160)
             break
         plt.pause(.4)
     if not demo:c.disconnect();c.loop_stop()

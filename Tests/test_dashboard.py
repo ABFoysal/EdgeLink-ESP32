@@ -1,5 +1,5 @@
 import json,unittest
-from dashboard import Series,decode,trace
+from Tools.dashboard import Series,decode,trace
 import math
 class Tests(unittest.TestCase):
     def test_invalid(self):
