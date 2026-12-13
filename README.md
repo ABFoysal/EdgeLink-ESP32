@@ -25,3 +25,11 @@ Run `zig c++ -nostdlib++ tests/test.cpp -o test.exe` and execute test.exe. Run `
 ## Validation evidence
 
 [Local build log](build.log). This revision has not been tested on physical hardware.
+
+### Dashboard continuity
+
+The viewer drops duplicate and out-of-order records and remembers the last eight retired boot identifiers. A delayed packet from a prior boot cannot displace the current plot while that ID is retained. Sequence wrap is unwrapped on the horizontal axis, and missing sequences interrupt the plotted line. The replay tests cover both cases. One publisher per topic is still required.
+
+## Source checks
+
+Install Python 3.12 or later and a host GCC toolchain or Zig 0.14.1. Install dependencies with `python -m pip install -r requirements.txt`. Run `python verify.py` in this directory. The [GitHub workflow](.github/workflows/checks.yml) runs the same host checks. Hardware verification is separate.

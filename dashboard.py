@@ -17,13 +17,32 @@ def decode(data):
 class Series:
     def __init__(self):
         self.points=deque(maxlen=120)
+        self.retired=deque(maxlen=8)
     def add(self,data):
         v=decode(data)
         if self.points:
             old=self.points[-1]
-            if v[0]!=old[0]: self.points.clear()
+            if v[0]!=old[0]:
+                if v[0] in self.retired:return
+                self.retired.append(old[0])
+                self.points.clear()
             elif not 0<(v[1]-old[1])%2**32<2**31: return
         self.points.append(v)
+
+def trace(rows):
+    """Unwrap the sequence within the window and break the line at gaps."""
+    x,y=[],[]
+    for k,row in enumerate(rows):
+        if k:
+            delta=(row[1]-rows[k-1][1])%2**32
+            if delta>1:
+                x.append(x[-1]+1)
+                y.append(math.nan)
+                delta-=1
+            x.append(x[-1]+delta)
+        else:x.append(row[1])
+        y.append(row[3])
+    return x,y
 
 def main():
     series=Series()
@@ -55,7 +74,7 @@ def main():
         if rows:
             b,q,t,v,d=rows[-1]
             state+=f'    /    {v} mV    /    {d} dropped'
-            ax.plot([r[1] for r in rows],[r[3] for r in rows],color='#008879',lw=2)
+            ax.plot(*trace(rows),color='#008879',lw=2)
         ax.set(title='EdgeLink-ESP32    /    '+state,xlabel='Sample sequence',ylabel='Light divider (mV)',ylim=(0,3400))
         ax.grid(alpha=.2)
         if demo:

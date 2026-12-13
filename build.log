@@ -21,4 +21,4 @@ Checking size .pio\build\esp32dev\firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]  14.5% (used 47364 bytes from 327680 bytes)
 Flash: [=======   ]  68.9% (used 902841 bytes from 1310720 bytes)
-========================= [SUCCESS] Took 2.63 seconds =========================
+========================= [SUCCESS] Took 4.58 seconds =========================
