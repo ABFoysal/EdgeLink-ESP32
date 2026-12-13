@@ -1,0 +1,7 @@
+.pio/
+.env*
+*.pem
+*.key
+*.exe
+*.pdb
+__pycache__/
