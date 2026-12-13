@@ -1,44 +1,46 @@
-# EdgeLink-ESP32 · Buffered light telemetry
+# EdgeLink-ESP32 · Buffered light monitoring
 
-An ESP32 records a light-sensitive voltage and queues readings through short network outages. A Python dashboard plots incoming samples.
+A light-dependent resistor produces a voltage that an ESP32 samples and buffers for transmission when a network connection is available.
 
-## Hardware and software
+**ESP32 · PlatformIO · MQTT · Python**
 
-ESP32 DevKit, LDR, 10 kΩ resistor, PlatformIO, MQTT over TLS, Paho and Matplotlib.
+![USB-powered development board with a 3.3 V divider and ADC1 input.](Hardware/schematic.svg)
 
-## Working principle
-
-The device takes a median of five readings each second. A 120-sample RAM queue drops the oldest record on overflow. Sequence numbers and boot IDs help the viewer reject repeated messages.
-
-## System design
-
-GPIO34 reads the divider. Equal resistances give a nominal 1.65 V. The broker listens on port 8883. See [provisioning and outage tests](Hardware/commissioning.md) for the certificate and topic settings.
+*USB-powered development board with a 3.3 V divider and ADC1 input.*
 
 ## Results
 
-The offline replay illustrates sequence gaps. Host checks cover queue overflow, replay and session changes. The plotted quantity is divider voltage in millivolts.
+Host tests cover queue wrap, ordering, overflow and median filtering. The offline viewer breaks the trace when records are missing and rejects replayed samples.
 
-![Synthetic light-divider readings in the dashboard](Results/demo.png)
+![Synthetic dashboard replay. The vertical axis represents divider voltage, not illuminance.](Results/demo.png)
 
-## Project files
+*Synthetic dashboard replay. The vertical axis represents divider voltage, not illuminance.*
+
+![Device and dashboard architecture for a live connection.](Images/signal-path.svg)
+
+*Device and dashboard architecture for a live connection.*
+
+## Key specifications
+
+| Parameter | Design basis |
+|---|---|
+| Input | GPIO34, 10 kΩ fixed resistor, 100 nF capacitor |
+| Sample | Median of five readings each second |
+| Queue | 120 records in RAM |
+| Transport | MQTT QoS 1 over TLS, port 8883 |
+
+## Working principle
+
+The ideal divider output is 3.3 × 10 kΩ / (10 kΩ + R_LDR). Equal resistances give 1.65 V. The ideal range approaches 0–3.3 V but the ADC may clip near the rails. The buffer drops its oldest item on overflow and a reset clears the queue.
+
+## Engineering files
 
 [Firmware](Firmware/src/) · [Wiring](Hardware/schematic.svg) · [BOM](Hardware/bom.csv) · [Dashboard](Tools/dashboard.py) · [Build log](Results/build.log)
 
-## How to run
+[Build configuration](Firmware/platformio.ini) · [Host tests](Tests/) · [provisioning and outage tests](Hardware/commissioning.md)
 
-Host tests use Python 3.12 and GCC or Zig 0.14.1. Install PlatformIO for the firmware build. The demo regenerates the synthetic example in Results.
+[Reproduction instructions](Docs/reproduce.md) · [Automated checks](.github/workflows/checks.yml)
 
-```powershell
-python -m pip install -r requirements.txt
-python Tools/dashboard.py --demo
-python Tests/verify.py
-pio run -d Firmware
-```
+## Verification and limitations
 
-The demo runs offline. For live use, provision over a trusted USB link after reset. Keep credentials and private keys outside Git.
-
-## Validation status and limitations
-
-The LDR has no lux calibration. The replay does not exercise a physical sensor, Wi-Fi outages or a live TLS broker. A reset discards buffered data.
-
-[Automated checks](.github/workflows/checks.yml) · [Tests](Tests/)
+The ESP32 build and offline checks passed. No lux calibration, live broker test or measured Wi-Fi power budget is available. Keep broker credentials and keys outside Git.

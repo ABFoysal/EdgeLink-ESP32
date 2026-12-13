@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 326" width="1100" height="326" font-family="Segoe UI,Arial,sans-serif"><rect width="1100" height="326" fill="#f4f8fa"/>
+<rect x="37" y="96" width="232" height="114" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="153" y="143" font-size="23" fill="#14354b" text-anchor="middle">GPIO34</text>
+<text x="153" y="178" font-size="19" fill="#08716b" text-anchor="middle">Median of five</text>
+<path d="M269 153h29l-9 -7m9 7l-9 7" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<rect x="300" y="96" width="232" height="114" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="416" y="143" font-size="23" fill="#14354b" text-anchor="middle">RAM queue</text>
+<text x="416" y="178" font-size="19" fill="#08716b" text-anchor="middle">120 samples</text>
+<path d="M532 153h29l-9 -7m9 7l-9 7" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<rect x="563" y="96" width="232" height="114" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="679" y="143" font-size="23" fill="#14354b" text-anchor="middle">MQTT broker</text>
+<text x="679" y="178" font-size="19" fill="#08716b" text-anchor="middle">TLS · QoS 1</text>
+<path d="M795 153h29l-9 -7m9 7l-9 7" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<rect x="826" y="96" width="232" height="114" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="942" y="143" font-size="23" fill="#14354b" text-anchor="middle">Dashboard</text>
+<text x="942" y="178" font-size="19" fill="#08716b" text-anchor="middle">Sequence checks</text>
+<text x="550" y="278" font-size="19" fill="#14354b" text-anchor="middle">One record per second     •     Oldest dropped on overflow     •     Boot ID separates sessions</text>
+</svg>
